@@ -75,7 +75,11 @@ public class Pregunta {
      * únicamente cuando sea necesaria.
      */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "encuesta_tipo_id", nullable = false)
+    @JoinColumn(
+            name = "encuesta_tipo_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_preguntas_encuestas_tipo")
+    )
     private EncuestaTipo encuestaTipo;
 
     /**

@@ -61,7 +61,11 @@ public class Respuesta {
      * La relación se carga de forma diferida.
      */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "encuesta_id", nullable = false)
+    @JoinColumn(
+            name = "encuesta_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_respuestas_encuestas")
+    )
     private Encuesta encuesta;
 
     /**
@@ -74,7 +78,11 @@ public class Respuesta {
      * La relación se carga de forma diferida.
      */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "pregunta_id", nullable = false)
+    @JoinColumn(
+            name = "pregunta_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_respuestas_preguntas")
+    )
     private Pregunta pregunta;
 
     /**
@@ -102,7 +110,10 @@ public class Respuesta {
      * La relación se carga de forma diferida.
      */
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "opcion_id")
+    @JoinColumn(
+            name = "opcion_id",
+            foreignKey = @ForeignKey(name = "fk_respuestas_opciones_respuesta")
+    )
     private OpcionRespuesta opcion;
 
     /**

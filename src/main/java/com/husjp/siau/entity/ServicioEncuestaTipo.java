@@ -55,7 +55,11 @@ public class ServicioEncuestaTipo {
      * el servicio cuando no sea necesario.
      */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "servicio_id", nullable = false)
+    @JoinColumn(
+            name = "servicio_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_servicios_encuestas_tipo_servicios")
+    )
     private Servicio servicio;
 
     /**
@@ -64,7 +68,11 @@ public class ServicioEncuestaTipo {
      * el tipo de encuesta cuando no sea necesario.
      */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "encuesta_tipo_id", nullable = false)
+    @JoinColumn(
+            name = "encuesta_tipo_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_servicios_encuestas_tipo_encuestas_tipo")
+    )
     private EncuestaTipo encuestaTipo;
 
     /**

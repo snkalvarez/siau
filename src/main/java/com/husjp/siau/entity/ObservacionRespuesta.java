@@ -23,7 +23,8 @@ public class ObservacionRespuesta {
     @JoinColumn(
             name = "respuesta_id",
             nullable = false,
-            unique = true
+            unique = true,
+            foreignKey = @ForeignKey(name = "fk_observaciones_respuesta_respuestas")
     )
     private Respuesta respuesta;
 

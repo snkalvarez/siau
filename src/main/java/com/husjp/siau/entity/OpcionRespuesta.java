@@ -54,7 +54,11 @@ public class OpcionRespuesta {
      * a una pregunta existente.
      */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "pregunta_id", nullable = false)
+    @JoinColumn(
+            name = "pregunta_id",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "fk_opciones_respuesta_preguntas")
+    )
     private Pregunta pregunta;
 
     /**
