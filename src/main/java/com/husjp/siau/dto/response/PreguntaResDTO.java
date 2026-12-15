@@ -5,12 +5,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.UUID;
+
 @NoArgsConstructor
 @Getter
 @Setter
 public class PreguntaResDTO {
 
-    private Long id;
+    private UUID id;
     private String numero;
     private String codigo;
     private String enunciado;

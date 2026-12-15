@@ -9,6 +9,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Representa la configuración o definición de un tipo de encuesta.
@@ -29,12 +30,11 @@ public class EncuestaTipo {
     /**
      * Identificador único del tipo de encuesta.
      *
-     * Es la clave primaria de la tabla y PostgreSQL genera su valor
-     * automáticamente mediante una columna IDENTITY.
+     * Es la clave primaria de la tabla y se genera automáticamente como UUID.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     /**
      * Código único que identifica funcionalmente el tipo de encuesta.

@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @AllArgsConstructor
 @RestController
@@ -18,7 +19,7 @@ public class EncuestaTipoRestController {
     private final EncuestaTipoService encuestaTipoService;
 
     @GetMapping("/idServicio/{id}")
-    public List<EncuestaTipoResDTO> obtenerEncuestaTipo(@PathVariable Long id){
+    public List<EncuestaTipoResDTO> obtenerEncuestaTipo(@PathVariable UUID id){
         return encuestaTipoService.obtenerEncuestaTipo(id);
     }
 }

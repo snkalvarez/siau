@@ -9,6 +9,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Representa una encuesta individual diligenciada por un usuario
@@ -53,8 +54,8 @@ public class Encuesta {
      * Se genera automáticamente al registrar una nueva encuesta.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     /**
      * Relación con la configuración del tipo de encuesta

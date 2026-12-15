@@ -8,6 +8,7 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 /**
  * Entidad que representa la respuesta registrada para una pregunta
@@ -48,8 +49,8 @@ public class Respuesta {
      * Se genera automáticamente al insertar el registro.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     /**
      * Encuesta a la que pertenece la respuesta.

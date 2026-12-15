@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.UUID;
+
 /**
  * Representa una opción de respuesta asociada a una pregunta
  * de un tipo de encuesta.
@@ -46,8 +48,8 @@ public class OpcionRespuesta {
      * Se genera automáticamente al registrar una nueva opción.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     /**
      * Pregunta a la que pertenece esta opción de respuesta.* Cada opción debe estar asociada obligatoriamente

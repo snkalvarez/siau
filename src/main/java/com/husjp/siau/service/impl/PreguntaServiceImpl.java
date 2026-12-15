@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @AllArgsConstructor
 @Service
@@ -17,7 +18,7 @@ public class PreguntaServiceImpl implements PreguntaService {
     private final ModelMapperConfig modelMapperConfig;
 
     @Override
-    public List<PreguntaResDTO> obtenerPreguntasActivas(Long encuestaTipoId) {
+    public List<PreguntaResDTO> obtenerPreguntasActivas(UUID encuestaTipoId) {
         return preguntaRepository.findByEncuestaTipo_IdAndActivaTrueOrderByOrdenAsc(encuestaTipoId)
                 .stream()
                 .map(pregunta -> modelMapperConfig.modelMapper().map(pregunta, PreguntaResDTO.class))

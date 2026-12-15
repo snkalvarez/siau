@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Representa los servicios ofrecidos por el hospital.
@@ -27,8 +28,8 @@ public class Servicio {
      * Se genera automáticamente al registrar un nuevo servicio.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     /**
      * Nombre del servicio hospitalario.

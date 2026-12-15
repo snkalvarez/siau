@@ -10,6 +10,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Entidad que representa la configuración de un tipo de encuesta
@@ -46,8 +47,8 @@ public class ServicioEncuestaTipo {
      * con el tipo de encuesta.* Se genera automáticamente al insertar el registro.
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     /**
      * Servicio hospitalario al que se habilita el tipo de encuesta.* Relación muchos a uno: un servicio puede tener configurados
