@@ -12,7 +12,7 @@ public class OpcionRespuestaResDTO {
     private UUID id;
     private String codigo;
     private String etiqueta;
-    private String valorNumerico;
+    private Short valorNumerico;
     private Short orden;
     private Boolean activa;
 }

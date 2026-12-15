@@ -1,5 +1,6 @@
 package com.husjp.siau.controllers;
 
+import com.husjp.siau.dto.response.OpcionRespuestaResDTO;
 import com.husjp.siau.dto.response.PreguntaResDTO;
 import com.husjp.siau.service.PreguntaService;
 import lombok.AllArgsConstructor;
@@ -21,5 +22,10 @@ public class PreguntasRestContoller {
     @GetMapping("/encuestaTipo/{id}")
     public List<PreguntaResDTO> obtenerPreguntasActivas(@PathVariable UUID id) {
         return preguntaService.obtenerPreguntasActivas(id);
+    }
+
+    @GetMapping("/{id}/opciones")
+    public List<OpcionRespuestaResDTO> obtenerOpcionesActivas(@PathVariable UUID id) {
+        return preguntaService.obtenerOpcionesActivas(id);
     }
 }
